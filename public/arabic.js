@@ -9,7 +9,7 @@ language.onchange=()=>{
     if(active.has('view')) p.set('view',active.get('view'))
     if($('q').value.trim()) p.set('q',$('q').value.trim())
     if(!countryMode) p.set('sort',$('sort').value)
-    history.replaceState(null,'','/?'+p)
+    history.replaceState(null,'','./?'+p)
   }
   location.reload()
 }

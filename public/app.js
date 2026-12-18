@@ -251,7 +251,7 @@ function details(r) {
   $('detail').scrollTop=0
 }
 function navigate(params,scroll=true) {
-  history.pushState(null,'','/?'+params)
+  history.pushState(null,'','./?'+params)
   render()
   if(scroll) document.querySelector('main').scrollIntoView()
 }
@@ -265,7 +265,7 @@ function draw() {
     button(add(card,'h3'),r.program_name,()=>{
       const query=new URLSearchParams(active)
       query.set('programme',saveKey(r))
-      history.pushState({detail:true},'','/?'+query)
+      history.pushState({detail:true},'','./?'+query)
       details(r)
     })
     summary(card,r)
@@ -342,7 +342,7 @@ function formParams(){
 function liveUpdate(){
   if(!$('filters').checkValidity()) return
   active=formParams()
-  history.replaceState(null,'','/?'+active)
+  history.replaceState(null,'','./?'+active)
   updateResults()
 }
 function submit(event) {
@@ -358,7 +358,7 @@ async function load() {
     if(!response.ok) throw Error(path)
     return response.json()
   }
-  ;[study,db]=await Promise.all([read('/study'),read('/catalog')])
+  ;[study,db]=await Promise.all([read('./study.json'),read('./catalog.json')])
   for(const r of db.Programs) {
     r.badges=[]
     const u=db.Universities.find(u=>u.university_id===r.university_id)
@@ -389,7 +389,7 @@ async function load() {
     if(history.state?.detail) history.back()
     else if(active.has('programme')) {
       active.delete('programme')
-      history.replaceState(null,'','/?'+active)
+      history.replaceState(null,'','./?'+active)
     }
     lastFocus?.focus()
   }

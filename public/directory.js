@@ -16,7 +16,7 @@ async function openDirectory(){
   add(body,'p',tr('Loading…'))
   $('directory').showModal()
   try{
-    const response=await fetch('/universities',{cache:'no-store'})
+    const response=await fetch('./universities.json',{cache:'no-store'})
     if(!response.ok) throw Error(response.status)
     const data=await response.json()
     body.replaceChildren()
@@ -34,7 +34,7 @@ async function openDirectory(){
         for(const field of ['city','study_language','level','field']){
           if(entry[field].length) add(panel,'p',entry[field].map(tr).join(' · '))
         }
-        const url='/?'+new URLSearchParams({institution:entry.catalogue_name})
+        const url='./?'+new URLSearchParams({institution:entry.catalogue_name})
         const view=add(panel,'a',countLabel(entry.programmes.length,'programmes')+' →')
         view.href=url+'#results'
         add(panel,'br')
