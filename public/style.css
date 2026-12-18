@@ -166,3 +166,16 @@ body:has(dialog[open]){overflow:hidden}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 
+#facetHint{font-size:13px;color:var(--muted);margin:0 0 12px}
+#count small{display:block;color:var(--muted);font-size:14px;font-weight:500;letter-spacing:normal;margin-top:4px}
+#options .check small{white-space:nowrap;direction:ltr;font-variant-numeric:tabular-nums}
+#options .check:has(:disabled){opacity:.6;cursor:default}
+#directoryButton{margin-bottom:14px;font-size:14px}
+#directoryTitle{margin:0;font-size:22px}
+#directoryBody input{width:100%;margin-top:16px;padding:12px;border:1px solid var(--line);border-radius:8px}
+#directoryBody details{border-top:1px solid var(--line);padding:14px 0}
+#directoryBody summary{font-weight:600;cursor:pointer}
+#directoryBody details[open] summary{color:var(--blue)}
+#directoryButton{display:inline-block}
+#directoryBody details a{display:inline-block;margin:4px 12px 4px 0}
+#directoryBody details p[dir=auto]{font-size:14px;max-height:48vh;overflow:auto}

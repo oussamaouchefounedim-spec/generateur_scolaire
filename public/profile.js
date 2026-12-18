@@ -19,9 +19,18 @@ function prepareExams(){
 function profileControls(){
   const group=add($('options'),'fieldset','','profile')
   add(group,'legend','Language certificates')
+  const waiver=add(group,'label','','check')
+  const box=add(waiver,'input')
+  box.type='checkbox'
+  box.name='noCert'
+  box.value='1'
+  box.checked=active.has('noCert')
+  add(waiver,'span','No language certificate required')
+  add(waiver,'small')
   add(group,'small','Choose one or more. Any matching certificate counts.')
   const list=add(group,'div')
   const picker=add(group,'select')
+  picker.dataset.facet='cert'
   picker.setAttribute('aria-label',tr('Add a certificate'))
   picker.add(new Option(tr('Add a certificate'),''))
   for(const name of [...exams.keys()].sort((a,b)=>a.localeCompare(b))) picker.add(new Option(name+' ('+exams.get(name).count+')',name))
@@ -38,7 +47,7 @@ function profileControls(){
     hidden.type='hidden'
     hidden.name='cert'
     hidden.value=name
-    button(h,'×',()=>{row.remove();option.disabled=false},'link').setAttribute('aria-label',tr('Remove')+' '+name)
+    button(h,'×',()=>{row.remove();option.disabled=false;liveUpdate()},'link').setAttribute('aria-label',tr('Remove')+' '+name)
     if(meta.num || meta.level) {
       const field=add(row,'label',tr('Your score')+' · '+tr('Optional'))
       const score=add(field,meta.level && !meta.num?'select':'input')
@@ -93,6 +102,8 @@ function profileMatch(r,p){
     if(r.average_pct==null?!p.has('unknown'):percent+1e-8<r.average_pct) return false
   }
   const tests=p.getAll('cert')
+  if(p.has('noCert') && r.no_certificate_evidence) return true
+  if(p.has('noCert') && !tests.length) return false
   return !tests.length || tests.some(name=>{
     if(!Object.hasOwn(r.exams||{},name)) return false
     const need=r.exams[name].score
@@ -104,6 +115,7 @@ function profileMatch(r,p){
   })
 }
 function profileTags(tags,r){
+  if(r.no_certificate_evidence) add(tags,'span',tr('No language certificate required'),'b2')
   if(r.average_pct) add(tags,'span',tr('Overall average')+' ≥ '+r.average_pct+'%')
   else if(active.has('average')) add(tags,'span',tr('Average not published'))
   for(const name of active.getAll('cert')){

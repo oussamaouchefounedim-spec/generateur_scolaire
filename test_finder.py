@@ -6,6 +6,19 @@ from study import parse, detail
 
 
 class FinderTests(unittest.TestCase):
+    def test_no_certificate(self):
+        for text,expected in [
+            ("Having a language certificate is not a compulsory requirement. Interview required.",True),
+            ("A language certificate is recommended but not mandatory.",True),
+            ("No language certificate is required if you studied in English.",False),
+            ("For native speakers a language certificate is not required.",False),
+            ("English B2.",False),("",False),
+            ("No certificates of local language exams are accepted!",False)
+        ]:
+            row={"sections":[{"title":"Minimum requirements","text":text}]}
+            index_requirements(row)
+            self.assertEqual(bool(row["no_certificate_evidence"]),expected,text)
+
     def test_profile(self):
         record = {"sections":[{"title":"Minimum requirements","text":
                   "NO Duolingo tests are accepted! Pearson Academic (PTE) min. 50. "

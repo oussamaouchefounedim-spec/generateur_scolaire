@@ -142,9 +142,5 @@ def refresh():
 
 
 if __name__ == "__main__":
-    while True:
-        try:
-            refresh()
-        except Exception as error:
-            print("Sync failed:", type(error).__name__,getattr(error,"code",""),flush=True)
-        time.sleep(86400)
+    from universities import scheduled, refresh_universities
+    scheduled(refresh_universities, refresh)

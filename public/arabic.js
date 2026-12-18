@@ -14,6 +14,16 @@ language.onchange=()=>{
   location.reload()
 }
 const words={
+  'Study mode':'نمط الدراسة','full degree studies':'دراسة للحصول على درجة كاملة','partial/exchange studies':'دراسة جزئية أو تبادل','summer courses':'دورات صيفية','University links':'روابط الجامعة',
+  'Not available for applying at the moment':'التقديم غير متاح حاليًا','Application period has ended':'انتهت فترة التقديم','No programmes in this search.':'لا توجد برامج في نتائج هذا البحث.',
+  'Apply snapshot':'بيانات بوابة التقديم','Check current availability on the official portal.':'تحقق من توفر التقديم على البوابة الرسمية.',
+  'Language requirements':'متطلبات اللغة','Entry qualification':'المؤهل المطلوب','Programme structure':'هيكل البرنامج','Other requirements':'متطلبات أخرى','Overview':'نظرة عامة','Study location':'مكان الدراسة','Area of study':'مجال الدراسة','Study language':'لغة الدراسة','Nominal duration':'المدة المقررة','Career opportunities':'فرص العمل','Short Course':'دورة قصيرة','One Tier Master':'ماجستير متكامل',
+  'University directory':'دليل الجامعات','University or city':'الجامعة أو المدينة','Close':'إغلاق','Scholarship coordinators':'منسقو المنحة','Official directory':'الدليل الرسمي',
+  'Counts show programmes and distinct institutions.':'الأرقام تعرض عدد البرامج ثم عدد الجامعات دون تكرار.',
+  'Counts show programmes.':'الأرقام تعرض عدد البرامج.',
+  'No language certificate required':'لا تُشترط شهادة لغة',
+  'Language skills may still be assessed during admission.':'قد تُقيَّم مهاراتك اللغوية أثناء إجراءات القبول.',
+  'Results include programmes without a required certificate or matching one of your selected certificates.':'تشمل النتائج البرامج التي لا تشترط شهادة لغة أو التي تطابق إحدى الشهادات المختارة.',
   'Name (A–Z)':'اسم البرنامج','More searches':'بحث إضافي',
   'Find your study':'ابحث عن برنامجك','programme in':'الدراسي في','Hungary':'المجر','Popular':'الأكثر بحثًا','Saved':'المحفوظات','Filters':'الفلاتر','Save programme':'حفظ البرنامج','Remove bookmark':'إزالة من المحفوظات','Save programmes using the bookmark on each card.':'احفظ البرامج باستخدام رمز الحفظ على كل بطاقة.',
 'Study Finder':'دليل الدراسة','Hungarian higher education':'التعليم العالي في المجر','Official application ↗':'التقديم الرسمي ↖',

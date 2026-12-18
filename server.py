@@ -6,6 +6,7 @@ import re
 import gzip
 from functools import lru_cache
 from requirements import index_requirements
+from portal import directory, snapshot, programmes
 from pathlib import Path
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from datetime import date
@@ -104,7 +105,7 @@ def minima(record):
 
 @lru_cache(maxsize=1)
 def study_payload(version):
-    rows = json.loads((ROOT / "data/study.json").read_text(encoding="utf-8"))
+    rows = programmes(snapshot(ROOT / "data"))
     for row in rows:
         minima(row)
         index_requirements(row)
@@ -117,12 +118,14 @@ class Handler(SimpleHTTPRequestHandler):
 
     def do_GET(self):
         if self.path == "/study":
-            path = ROOT / "data/study.json"
+            path = ROOT / "data/portal.json"
             payload = study_payload(path.stat().st_mtime_ns) if path.exists() else gzip.compress(b"[]")
             if "gzip" not in self.headers.get("Accept-Encoding",""):
                 payload = gzip.decompress(payload)
+        elif self.path == "/universities":
+            payload=json.dumps(directory(ROOT / "data")).encode()
         elif self.path == "/catalog":
-            payload = catalog(DB)
+            payload = json.dumps({k:[] for k in SCHEMA}).encode()
         else:
             return super().do_GET()
         self.send_response(200)
@@ -137,5 +140,4 @@ class Handler(SimpleHTTPRequestHandler):
 
 
 if __name__ == "__main__":
-    DB = database(ROOT / "data")
     ThreadingHTTPServer((os.getenv("HOST","127.0.0.1"),8080), Handler).serve_forever()

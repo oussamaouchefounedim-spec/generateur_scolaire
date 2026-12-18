@@ -37,10 +37,34 @@ MARK = re.compile(r"^[\s:()–-]*(?:academic\s+)?(?:(?:minimum|min\.?|at least|o
 AVERAGE = re.compile(r"(?:grade point average(?:\s*\((?:C?GPA)\))?(?: for the BSc study program which is)?|weighted average|(?:cumulative|overall) (?:GPA|academic average))\s+(?:of\s+)?(?:at least\s+)?(\d{1,3}(?:[.,]\d+)?)\s*%",re.I)
 
 
+NO_CERTIFICATE = re.compile(
+    r"\b(?:"
+    r"(?:having a |a )?(?:English )?language (?:exam )?certificate (?:is )?"
+    r"(?:recommended but )?(?:not (?:a )?(?:compulsory|mandatory|required|necessary|obligatory)(?: requirement)?|optional)"
+    r"|no (?:English )?language certificate (?:is )?required"
+    r"|English language exams are preferred \(but not required\) and any certificate is accepted"
+    r"|language exam not required\), exam certificate \(if available\) must be presented at application"
+    r"|(?:IELTS|TOE FL IBT)[^;]{0,55}or equivalent, certificate not required\)"
+    r")(?=\s*(?:[.;,]|ENTRY REQUIREMENTS:|$))", re.I)
+
+
+def certificate_exemption(text):
+    for match in NO_CERTIFICATE.finditer(text):
+        context = re.split(r"[.;]", text[:match.start()])[-1]
+        if re.search(r"\b(if|when|unless|provided that|native speakers?|exempt|for applicants)\b",context,re.I):
+            continue
+        if re.match(r",\s*(?:if|when|unless|provided|except|for)\b",text[match.end():],re.I):
+            continue
+        return match[0]
+    return ""
+
+
 def index_requirements(row):
     text = " ".join(s["text"] for s in row.get("sections",[])
                     if s["title"] in ("Minimum requirements","Entry requirements",
-                                     "Selection and entrance examination process","Who can apply"))
+                                     "Selection and entrance examination process","Who can apply",
+                                     "Language requirements","Entry qualification","Other requirements"))
+    row["no_certificate_evidence"] = certificate_exemption(text)
     exams = {}
     for name,pattern in PATTERNS.items():
         hits = []

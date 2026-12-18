@@ -1,6 +1,7 @@
 import re, json, time, html, http.client
 from pathlib import Path
 from datetime import date
+from universities import scheduled
 
 HOST = "studyfinder.tpf.hu"
 BASE = "https://" + HOST
@@ -80,8 +81,6 @@ def refresh():
     records = list(rows.values())
     save(records)
     for i,r in enumerate(sorted(records,key=lambda x:x.get("detail_date",""))):
-        if r.get("detail_date")==date.today().isoformat():
-            continue
         r.update(detail(get(r["program_url"][len(BASE):])))
         if i%50==0:
             print(i+1,r.get("field"),flush=True)
@@ -91,10 +90,4 @@ def refresh():
 
 
 if __name__=="__main__":
-    while True:
-        try:
-            refresh()
-        except Exception:
-            import traceback
-            traceback.print_exc()
-        time.sleep(86400)
+    scheduled(refresh)

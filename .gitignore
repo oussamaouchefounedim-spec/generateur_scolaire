@@ -4,3 +4,7 @@ data/*.tmp
 data/official.json
 secrets/
 data/study.json
+data/universities.json
+data/portal.json
+data/campus-links.json
+data/campus-cache/
