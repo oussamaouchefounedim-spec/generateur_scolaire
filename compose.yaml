@@ -1,0 +1,35 @@
+services:
+  study:
+    image: python:3.13-alpine
+    restart: unless-stopped
+    working_dir: /app
+    command: python -B study.py
+    volumes:
+      - ./study.py:/app/study.py:ro
+      - ./data:/app/data
+  collector:
+    image: python:3.13-alpine
+    restart: unless-stopped
+    working_dir: /app
+    command: python -B sync.py
+    environment:
+      OPENAI_API_KEY: ${FINDER_OPENAI_KEY:-}
+    volumes:
+      - ./sync.py:/app/sync.py:ro
+      - ./requirements.py:/app/requirements.py:ro
+      - ./server.py:/app/server.py:ro
+      - ./data:/app/data
+  finder:
+    restart: unless-stopped
+    image: python:3.13-alpine
+    working_dir: /app
+    command: python -B server.py
+    environment:
+      HOST: 0.0.0.0
+    volumes:
+      - ./server.py:/app/server.py:ro
+      - ./data:/app/data:ro
+      - ./public:/app/public:ro
+      - ./requirements.py:/app/requirements.py:ro
+    ports:
+      - "127.0.0.1:8080:8080"

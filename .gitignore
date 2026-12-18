@@ -1,0 +1,6 @@
+.env*
+__pycache__/
+data/*.tmp
+data/official.json
+secrets/
+data/study.json

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Study Finder | Hungary</title><link rel="stylesheet" href="/style.css"></head>
+<body><a class="skip" href="#results">Skip to results</a>
+<header><nav class="wrap"><a class="brand" href="/">
+<svg viewBox="0 0 48 42" width="44" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><path d="M2 14L24 4 46 14 24 24Z" fill="#ffffff1c"/><path d="M10 19V30Q24 41 38 30V19M45 15V31"/><path stroke="#87dcff" d="M14 27Q24 34 34 27"/></svg>
+Study Finder</a>
+<div class="tabs"><button id="all">Study programmes</button><button id="countryView">Eligibility by country</button><button id="saved"><svg viewBox="0 0 24 24"><path d="M5 4Q5 3 6 3H18Q19 3 19 4V21L12 16 5 21Z"/></svg>Saved <b id="savedCount">0</b></button></div>
+<div class="actions"><label class="locale"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12H21"/></svg><select id="lang" aria-label="Language"><option value="en" lang="en" dir="ltr">English</option><option value="ar" lang="ar" dir="rtl">العربية</option></select></label>
+<a class="apply" href="https://stipendiumhungaricum.hu/apply/" target="_blank" rel="noopener">Official application ↗</a></div></nav></header>
+<section class="hero"><div class="wrap">
+<h1>Find your study<br>programme in <em>Hungary</em></h1>
+<div id="stats">Loading the catalogue…</div>
+<form id="search"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#60708b" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22"/></svg><input id="q" type="search" aria-label="Search by keyword" placeholder="Programme, field or city…"><button>Search</button></form>
+<div id="popular"><strong>Popular</strong></div></div></section>
+<main class="wrap">
+<aside><div class="row"><button id="toggle" aria-expanded="true"><svg viewBox="0 0 24 24"><path d="M3 6H7M11 6H21M3 12H13M17 12H21M3 18H6M10 18H21"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="8" cy="18" r="2"/></svg>Filters</button><button class="link" id="clear">Clear all</button></div>
+<form id="filters"><div id="options"></div><button class="primary">Apply filters</button></form></aside>
+<section id="results"><div class="row"><h2 id="count" aria-live="polite">Loading…</h2><label>Sort by <select id="sort"><option value="program_name">Name (A–Z)</option><option value="institution">Institution</option><option value="city">Location</option></select></label></div>
+<div id="message"></div><div id="cards"></div><nav id="pages" aria-label="Result pages"></nav></section></main>
+<footer class="wrap">Unofficial, independent search tool · Data from <a href="https://studyfinder.tpf.hu/">Study Finder</a> and <a href="https://stipendiumhungaricum.hu/apply/">Stipendium Hungaricum</a>. Confirm requirements with the institution.</footer>
+<dialog id="detail"><div class="row"><button id="close" class="link">← Back to results</button><a id="source" target="_blank" rel="noopener">Official source ↗</a></div><div id="body"></div></dialog>
+<script src="/profile.js"></script><script src="/arabic.js"></script><script src="/app.js"></script></body></html>
